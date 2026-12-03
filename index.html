@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BAKKU coffee · Brewing Moments That Matter</title>
+<meta name="description" content="BAKKU coffee, 28 May, Rəşid Behbudov 53A, Bakı. 07:00–00:00.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,800;1,500&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+html{scroll-behavior:smooth}
+body{margin:0;background:#0B0B0B}
+a{color:#F4EFE7}a:hover{color:#FFFFFF}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:2px solid #C8A27A;outline-offset:3px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="tpl">
+<div style="min-height: 100vh; background: #0B0B0B; color: #F4EFE7; font-family: 'Manrope', system-ui, sans-serif; font-size: 17px; line-height: 1.55">
+
+<header style="max-width: 1160px; margin: 0 auto; padding: 20px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+  <a href="#top" aria-label="BAKKU coffee" style="display: flex; align-items: center; justify-content: center; flex-direction: column; width: 64px; height: 64px; border-radius: 50%; background: #000000; border: 1px solid #3A3733; text-decoration: none; color: #F4EFE7; line-height: 1">
+    <span style="font-family: 'Playfair Display', serif; font-weight: 700; font-size: 16px; letter-spacing: 0.02em">BAKKU</span>
+    <span style="font-size: 8px; letter-spacing: 0.08em; padding-top: 2px">coffee</span>
+  </a>
+  <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
+    <span style="display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; border: 1px solid #3A3733; font-size: 14px; font-weight: 500">
+      <span style="width: 9px; height: 9px; border-radius: 50%; background: {{dotColor}}"></span>{{t.status}}
+    </span>
+    <div role="group" aria-label="Language" style="display: flex; gap: 4px; padding: 4px; border-radius: 999px; border: 1px solid #3A3733">
+      <sc-for list="{{langs}}" as="l" hint-placeholder-count="3">
+        <button type="button" onClick="{{l.pick}}" aria-pressed="{{l.pressed}}" style="min-width: 48px; min-height: 44px; border: 0; border-radius: 999px; font-weight: 700; font-size: 14px; background: {{l.bg}}; color: {{l.fg}}">{{l.code}}</button>
+      </sc-for>
+    </div>
+  </div>
+</header>
+
+<section id="top" style="max-width: 1160px; margin: 0 auto; padding: 40px 24px 64px; display: flex; flex-wrap: wrap; align-items: center; gap: 48px">
+  <div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+    <span style="font-size: 14px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: {{accent}}">{{t.kicker}}</span>
+    <h1 style="margin: 0; font-family: 'Playfair Display', serif; font-weight: 800; font-size: clamp(72px, 12vw, 150px); line-height: 0.9; letter-spacing: 0.01em">BAKKU</h1>
+    <p style="margin: 0; font-family: 'Playfair Display', serif; font-style: italic; font-weight: 500; font-size: clamp(24px, 2.6vw, 34px); line-height: 1.2">Brewing Moments That Matter</p>
+    <p style="margin: 0; max-width: 520px; font-size: 18px; color: #BDB5AA">{{t.sub}}</p>
+    <div style="display: flex; flex-wrap: wrap; gap: 12px; padding-top: 8px">
+      <a href="#menu" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 26px; border-radius: 999px; background: #F4EFE7; color: #0B0B0B; font-weight: 700; text-decoration: none">{{t.menuBtn}}</a>
+      <a href="tel:+994558844824" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 26px; border-radius: 999px; border: 1px solid #5C5750; color: #F4EFE7; font-weight: 700; text-decoration: none">{{t.callBtn}}</a>
+    </div>
+  </div>
+  <div style="flex: 0 1 320px; min-width: 240px; margin: 0 auto">
+    <svg viewBox="0 0 300 300" role="img" aria-label="{{t.dialLabel}}" style="width: 100%; height: auto; display: block">
+      <circle cx="150" cy="150" r="120" fill="none" stroke="#24221F" stroke-width="14"></circle>
+      <path d="{{arcD}}" fill="none" stroke="{{accent}}" stroke-width="14" stroke-linecap="round"></path>
+      <path d="{{ticksD}}" stroke="#6E6860" stroke-width="2"></path>
+      <text x="150" y="20" text-anchor="middle" fill="#9E968B" font-size="12" font-family="Manrope, sans-serif">00</text>
+      <text x="290" y="154" text-anchor="middle" fill="#9E968B" font-size="12" font-family="Manrope, sans-serif">06</text>
+      <text x="150" y="292" text-anchor="middle" fill="#9E968B" font-size="12" font-family="Manrope, sans-serif">12</text>
+      <text x="10" y="154" text-anchor="middle" fill="#9E968B" font-size="12" font-family="Manrope, sans-serif">18</text>
+      <line x1="150" y1="150" x2="{{needleX}}" y2="{{needleY}}" stroke="#F4EFE7" stroke-width="2.5" stroke-linecap="round"></line>
+      <circle cx="{{needleX}}" cy="{{needleY}}" r="6" fill="#F4EFE7"></circle>
+      <circle cx="150" cy="150" r="4" fill="#F4EFE7"></circle>
+      <text x="150" y="198" text-anchor="middle" fill="#F4EFE7" font-size="34" font-weight="700" font-family="Playfair Display, serif">{{clock}}</text>
+      <text x="150" y="220" text-anchor="middle" fill="#9E968B" font-size="12" font-family="Manrope, sans-serif">{{t.dialCaption}}</text>
+    </svg>
+  </div>
+</section>
+
+<section id="menu" style="border-top: 1px solid #24221F">
+  <div style="max-width: 1160px; margin: 0 auto; padding: 64px 24px; display: flex; flex-direction: column; gap: 32px">
+    <div style="display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px">
+      <h2 style="margin: 0; font-family: 'Playfair Display', serif; font-weight: 700; font-size: clamp(32px, 4vw, 48px)">{{t.menuTitle}}</h2>
+      <span style="font-size: 14px; color: #9E968B">{{t.sizesNote}}</span>
+    </div>
+    <div role="group" aria-label="{{t.menuTitle}}" style="display: flex; gap: 18px; overflow-x: auto; padding: 4px 2px 8px">
+      <sc-for list="{{cats}}" as="c" hint-placeholder-count="6">
+        <button type="button" onClick="{{c.pick}}" aria-pressed="{{c.pressed}}" style="flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; gap: 10px; width: 92px; padding: 0; border: 0; background: transparent; color: #F4EFE7">
+          <span style="display: flex; align-items: center; justify-content: center; width: 76px; height: 76px; border-radius: 50%; background: #000000; border: 2px solid {{c.ring}}; outline: 4px solid #0B0B0B; outline-offset: -6px">
+            <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#F4EFE7" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{c.icon}}"></path></svg>
+          </span>
+          <span style="font-size: 13px; font-weight: 700; text-align: center; line-height: 1.25; color: {{c.labelColor}}">{{c.label}}</span>
+        </button>
+      </sc-for>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); column-gap: 48px">
+      <sc-for list="{{items}}" as="it" hint-placeholder-count="6">
+        <div style="display: flex; align-items: baseline; gap: 12px; padding: 18px 0; border-bottom: 1px solid #24221F">
+          <span style="font-family: 'Playfair Display', serif; font-weight: 500; font-size: 21px">{{it.name}}</span>
+          <span style="flex: 1 1 auto; border-bottom: 1px dotted #4A4640; transform: translateY(-5px)"></span>
+          <span style="font-weight: 700; white-space: nowrap; color: {{accent}}">{{it.price}}</span>
+        </div>
+      </sc-for>
+    </div>
+    <a href="{{menuUrl}}" target="_blank" rel="noopener" style="align-self: flex-start; display: inline-flex; align-items: center; min-height: 52px; padding: 0 26px; border-radius: 999px; border: 1px solid #5C5750; font-weight: 700; text-decoration: none">{{t.fullMenu}} ↗</a>
+  </div>
+</section>
+
+<section style="background: #F4EFE7; color: #0B0B0B">
+  <div style="max-width: 1160px; margin: 0 auto; padding: 64px 24px; display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start">
+    <div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+      <span style="font-size: 14px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #6B5A47">{{t.winterKicker}}</span>
+      <h2 style="margin: 0; font-family: 'Playfair Display', serif; font-weight: 800; font-size: clamp(40px, 5vw, 64px); line-height: 1">Winter Menu</h2>
+      <p style="margin: 0; max-width: 380px; color: #4A453F">{{t.winterText}}</p>
+    </div>
+    <div style="flex: 2 1 520px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px">
+      <sc-for list="{{winter}}" as="w" hint-placeholder-count="4">
+        <div style="display: flex; flex-direction: column; gap: 6px; padding: 22px; border-radius: 18px; background: #FFFFFF; border: 1px solid #E2DBD0">
+          <span style="font-family: 'Playfair Display', serif; font-weight: 700; font-size: 20px">{{w.name}}</span>
+          <span style="font-weight: 700; color: #6B5A47">{{w.price}}</span>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<section style="max-width: 1160px; margin: 0 auto; padding: 64px 24px; display: flex; flex-direction: column; gap: 28px">
+  <h2 style="margin: 0; font-family: 'Playfair Display', serif; font-weight: 700; font-size: clamp(32px, 4vw, 48px)">{{t.dayTitle}}</h2>
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px">
+    <sc-for list="{{slots}}" as="s" hint-placeholder-count="3">
+      <article style="display: flex; flex-direction: column; gap: 10px; padding: 28px; border-radius: 20px; background: {{s.bg}}; border: 1px solid {{s.border}}">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px">
+          <span style="font-family: 'Playfair Display', serif; font-weight: 700; font-size: 26px">{{s.time}}</span>
+          <sc-if value="{{s.now}}" hint-placeholder-val="{{false}}">
+            <span style="padding: 4px 12px; border-radius: 999px; background: #F4EFE7; color: #0B0B0B; font-size: 13px; font-weight: 700">{{t.nowBadge}}</span>
+          </sc-if>
+        </div>
+        <span style="font-size: 13px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: {{accent}}">{{s.name}}</span>
+        <p style="margin: 0; color: #BDB5AA">{{s.text}}</p>
+      </article>
+    </sc-for>
+  </div>
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px">
+    <sc-for list="{{perks}}" as="p" hint-placeholder-count="3">
+      <div style="display: flex; align-items: center; gap: 16px; padding: 18px 20px; border-radius: 999px; border: 1px solid #3A3733">
+        <span style="font-family: 'Playfair Display', serif; font-weight: 800; font-size: 24px; color: {{accent}}; min-width: 56px; text-align: center">{{p.big}}</span>
+        <span style="font-weight: 500">{{p.small}}</span>
+      </div>
+    </sc-for>
+  </div>
+</section>
+
+<section style="border-top: 1px solid #24221F">
+  <div style="max-width: 1160px; margin: 0 auto; padding: 64px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 32px">
+    <div style="display: flex; flex-direction: column; gap: 10px; flex: 1 1 420px; min-width: 0">
+      <h2 style="margin: 0; font-family: 'Playfair Display', serif; font-weight: 800; font-size: clamp(36px, 5vw, 64px); line-height: 1.02">{{t.visitTitle}}</h2>
+      <span style="font-size: 20px; font-weight: 700">{{t.address}}</span>
+      <span style="font-size: 18px; color: #BDB5AA">{{t.hours}}</span>
+      <a href="tel:+994558844824" style="font-size: 18px; font-weight: 700">+994 55 884 48 24</a>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; gap: 12px">
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=BAKKU%20COFFEE&amp;query_place_id=ChIJLeUuBQB9MEARV3MorEnCIbo" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 26px; border-radius: 999px; background: #F4EFE7; color: #0B0B0B; font-weight: 700; text-decoration: none">{{t.mapBtn}} ↗</a>
+      <a href="https://www.instagram.com/bakku_coffee/" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 26px; border-radius: 999px; border: 1px solid #5C5750; font-weight: 700; text-decoration: none">Instagram ↗</a>
+    </div>
+  </div>
+</section>
+
+<footer style="max-width: 1160px; margin: 0 auto; padding: 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; color: #9E968B; font-size: 14px; border-top: 1px solid #24221F">
+  <span>BAKKU coffee · {{t.city}}</span>
+  <span style="font-family: 'Playfair Display', serif; font-style: italic">Brewing Moments That Matter</span>
+</footer>
+
+</div>
+</template>
+<script>
+(function(){
+var PROPS={accent:'#C8A27A',menuUrl:'https://bakkucoffee.clopos.menu/az/1/products'};
+var tpl=document.getElementById('tpl');
+var app=document.getElementById('app');
+var comp;
+function look(scope,path){
+  path=path.trim();
+  if(path==='true')return true; if(path==='false')return false;
+  var parts=path.split('.'),v=scope;
+  for(var i=0;i<parts.length;i++){ if(v==null)return undefined; v=v[parts[i]]; }
+  return v;
+}
+var HOLE=/\{\{\s*([^}]+?)\s*\}\}/g;
+function fill(str,scope){return str.replace(HOLE,function(_,p){var v=look(scope,p);return v==null?'':String(v);});}
+function walk(node,scope){
+  if(node.nodeType===3){ if(node.nodeValue.indexOf('{{')>=0) node.nodeValue=fill(node.nodeValue,scope); return; }
+  if(node.nodeType!==1)return;
+  var tag=node.tagName.toLowerCase();
+  if(tag==='sc-for'){
+    var list=look(scope,node.getAttribute('list').replace(/[{}]/g,''))||[];
+    var as=node.getAttribute('as');
+    var frag=document.createDocumentFragment();
+    list.forEach(function(item,idx){
+      var s=Object.create(scope); s[as]=item; s.$index=idx;
+      Array.prototype.forEach.call(node.childNodes,function(ch){var c=ch.cloneNode(true);frag.appendChild(c);walk(c,s);});
+    });
+    node.parentNode.replaceChild(frag,node); return;
+  }
+  if(tag==='sc-if'){
+    var ok=look(scope,node.getAttribute('value').replace(/[{}]/g,''));
+    var f2=document.createDocumentFragment();
+    if(ok){ Array.prototype.forEach.call(node.childNodes,function(ch){var c=ch.cloneNode(true);f2.appendChild(c);walk(c,scope);}); }
+    node.parentNode.replaceChild(f2,node); return;
+  }
+  Array.prototype.slice.call(node.attributes).forEach(function(a){
+    if(a.value.indexOf('{{')<0)return;
+    if(a.name.indexOf('on')===0){
+      var fn=look(scope,a.value.replace(/[{}]/g,''));
+      node.removeAttribute(a.name);
+      if(typeof fn==='function')node.addEventListener(a.name.slice(2),fn);
+    } else node.setAttribute(a.name,fill(a.value,scope));
+  });
+  Array.prototype.slice.call(node.childNodes).forEach(function(ch){walk(ch,scope);});
+}
+function render(){
+  var vals=comp.renderVals();
+  var c=tpl.content.cloneNode(true);
+  Array.prototype.slice.call(c.childNodes).forEach(function(ch){walk(ch,vals);});
+  app.replaceChildren(c);
+  document.documentElement.lang=comp.state.lang;
+}
+class DCLogic{constructor(p){this.props=p;this.state={};}setState(p){Object.assign(this.state,p);render();}}
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    var lang = 'en';
+    try {
+      var saved = window.localStorage.getItem('bakku-lang');
+      var nav = ((navigator.language || 'en') + '').slice(0, 2).toLowerCase();
+      lang = saved || (['az', 'ru', 'en'].indexOf(nav) >= 0 ? nav : 'en');
+    } catch (e) {}
+    this.state = { lang: lang, cat: 'hot', now: Date.now() };
+  }
+  componentDidMount() {
+    this.timer = setInterval(() => this.setState({ now: Date.now() }), 30000);
+  }
+  componentWillUnmount() { clearInterval(this.timer); }
+  bakuTime() {
+    var p = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Baku', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date(this.state.now));
+    var h = 0, m = 0;
+    p.forEach(function (x) { if (x.type === 'hour') h = parseInt(x.value, 10) % 24; if (x.type === 'minute') m = parseInt(x.value, 10); });
+    return { h: h, m: m };
+  }
+  renderVals() {
+    var accent = this.props.accent ?? '#C8A27A';
+    var menuUrl = this.props.menuUrl ?? 'https://bakkucoffee.clopos.menu/az/1/products';
+    var T = {
+      ru: {
+        open: 'Открыто · до 00:00', closed: 'Закрыто · откроемся в 07:00',
+        kicker: '28 Мая · Рашида Бейбутова, 53A',
+        sub: 'С 7 утра до полуночи: кофе к первому будильнику, стол для ноутбука днём и чайник чая, когда вечер затянулся.',
+        menuBtn: 'Смотреть меню', callBtn: 'Позвонить',
+        dialLabel: 'Часы работы с 07:00 до 00:00 и текущее время в Баку', dialCaption: 'сейчас в Баку',
+        menuTitle: 'Меню', sizesNote: 'Цены в манатах · размеры S / M / L',
+        espresso: 'Эспрессо', hot: 'Горячий кофе', signature: 'Фирменные', cold: 'Холодные', tea: 'Чай и матча', sweet: 'Десерты',
+        fullMenu: 'Всё меню',
+        winterKicker: 'Сезонное', winterText: 'Пряники, мята и тирамису в чашке — пока на улице холодно.',
+        dayTitle: 'Ваш день в BAKKU', nowBadge: 'Сейчас',
+        s1n: 'Утро', s1t: 'Эспрессо или американо с собой, пока город только просыпается.',
+        s2n: 'День', s2t: 'Wi‑Fi, розетки и разные места: можно сесть с ноутбуком вместо коворкинга.',
+        s3n: 'Вечер', s3t: 'Испанский латте или чайник чая, когда хочется посидеть подольше.',
+        p1: 'Студентам', p2: 'Можно с питомцами', p3: 'Wi‑Fi и розетки',
+        visitTitle: 'Заходите на кофе', address: 'ул. Рашида Бейбутова, 53A · м. 28 Мая', hours: 'Ежедневно 07:00–00:00',
+        mapBtn: 'Открыть в картах', city: 'Баку'
+      },
+      en: {
+        open: 'Open · until 00:00', closed: 'Closed · opens at 07:00',
+        kicker: '28 May · 53A Rashid Behbudov St',
+        sub: 'From 7 am to midnight: coffee for your first alarm, a table for your laptop by day and a pot of tea when the evening runs long.',
+        menuBtn: 'See the menu', callBtn: 'Call us',
+        dialLabel: 'Opening hours 07:00 to 00:00 and the current time in Baku', dialCaption: 'now in Baku',
+        menuTitle: 'Menu', sizesNote: 'Prices in AZN · sizes S / M / L',
+        espresso: 'Espresso', hot: 'Hot coffee', signature: 'Signature', cold: 'Iced', tea: 'Tea & matcha', sweet: 'Desserts',
+        fullMenu: 'Full menu',
+        winterKicker: 'Seasonal', winterText: 'Gingerbread, peppermint and tiramisu in a cup, while it is cold outside.',
+        dayTitle: 'Your day at BAKKU', nowBadge: 'Now',
+        s1n: 'Morning', s1t: 'Espresso or americano to go while the city wakes up.',
+        s2n: 'Afternoon', s2t: 'Wi‑Fi, sockets and all kinds of seats: bring your laptop instead of a coworking space.',
+        s3n: 'Evening', s3t: 'A Spanish latte or a pot of tea for when you want to stay a little longer.',
+        p1: 'For students', p2: 'Pet friendly', p3: 'Wi‑Fi & sockets',
+        visitTitle: 'Come by for coffee', address: '53A Rashid Behbudov St · 28 May metro', hours: 'Daily 07:00–00:00',
+        mapBtn: 'Open in Maps', city: 'Baku'
+      },
+      az: {
+        open: 'Açıqdır · 00:00-dək', closed: 'Bağlıdır · 07:00-da açılırıq',
+        kicker: '28 May · Rəşid Behbudov küç., 53A',
+        sub: 'Səhər 7-dən gecə yarısınadək: ilk zəngli saata qəhvə, gündüz noutbuk üçün masa, axşam uzananda isə bir çaydan çay.',
+        menuBtn: 'Menyuya bax', callBtn: 'Zəng et',
+        dialLabel: 'İş saatları 07:00–00:00 və Bakıda indiki vaxt', dialCaption: 'indi Bakıda',
+        menuTitle: 'Menyu', sizesNote: 'Qiymətlər manatla · ölçülər S / M / L',
+        espresso: 'Espresso', hot: 'İsti qəhvə', signature: 'Firma içkiləri', cold: 'Soyuq', tea: 'Çay və matça', sweet: 'Desertlər',
+        fullMenu: 'Tam menyu',
+        winterKicker: 'Mövsümi', winterText: 'Çöldə soyuq olanda fincanda zəncəfilli peçenye, nanə və tiramisu.',
+        dayTitle: 'BAKKU-da gününüz', nowBadge: 'İndi',
+        s1n: 'Səhər', s1t: 'Şəhər oyanarkən özünlə espresso və ya amerikano.',
+        s2n: 'Gündüz', s2t: 'Wi‑Fi, rozetkalar və müxtəlif oturacaqlar: kovorkinq əvəzinə noutbukla otura bilərsiniz.',
+        s3n: 'Axşam', s3t: 'Bir az çox oturmaq istəyəndə ispan latte və ya bir çaydan çay.',
+        p1: 'Tələbələrə', p2: 'Ev heyvanları ilə', p3: 'Wi‑Fi və rozetkalar',
+        visitTitle: 'Qəhvəyə gəlin', address: 'Rəşid Behbudov küç., 53A · 28 May metrosu', hours: 'Hər gün 07:00–00:00',
+        mapBtn: 'Xəritədə aç', city: 'Bakı'
+      }
+    };
+    var lang = this.state.lang;
+    var t = T[lang] || T.en;
+    var bt = this.bakuTime();
+    var isOpen = bt.h >= 7;
+    t.status = isOpen ? t.open : t.closed;
+    var self = this;
+    var langs = ['az', 'ru', 'en'].map(function (c) {
+      var on = c === lang;
+      return { code: c.toUpperCase(), pressed: on ? 'true' : 'false', bg: on ? '#F4EFE7' : 'transparent', fg: on ? '#0B0B0B' : '#BDB5AA',
+        pick: function () { try { window.localStorage.setItem('bakku-lang', c); } catch (e) {} self.setState({ lang: c }); } };
+    });
+    var MENU = {
+      espresso: { icon: 'M6 10h10v3a5 5 0 0 1-10 0z M16 11h1.5a2 2 0 0 1 0 4H15 M4 20h14', items: [
+        ['Espresso', '3.70 / 4.30'], ['Ristretto', '3.70 / 4.30'], ['Macchiato', '4.00 / 4.60'], ['Espresso Lungo', '4.30'], ['Turkish Coffee', '4.50'], ['V60 / Chemex', '7.00']] },
+      hot: { icon: 'M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z M16 10h1.5a2.5 2.5 0 0 1 0 5H15 M8 2.5c0 1.5 1.5 1.5 1.5 3 M12 2.5c0 1.5 1.5 1.5 1.5 3', items: [
+        ['Americano', '5.20 / 5.70 / 6.30'], ['Flat White', '5.90 / 6.70'], ['Caffe Latte', '6.20 / 6.60 / 7.10'], ['Cappuccino', '6.20 / 6.60 / 7.10'], ['Spanish Latte', '7.20 / 7.50 / 7.90'], ['Raf Coffee', '7.50 / 8.20 / 8.90']] },
+      signature: { icon: 'M12 3l2.4 5.2 5.6.6-4.2 3.8 1.2 5.6L12 15.4 7 18.2l1.2-5.6L4 8.8l5.6-.6z', items: [
+        ['Bakku Signature Sweet', '8.50 / 9.30'], ['Bakku Mango Matcha', '8.20 / 9.10'], ['Bakku Oreo', '8.60 / 9.70'], ['Bakku Chocolate', '8.50 / 9.60'], ['Bakku Blue Lemon', '7.90 / 8.40'], ['Caramel Vanilla Latte', '8.50 / 9.20']] },
+      cold: { icon: 'M7 7h10l-1.3 13a1 1 0 0 1-1 .9H9.3a1 1 0 0 1-1-.9z M6 7h12 M13 7l2-5 M9 12h6', items: [
+        ['Iced Americano', '5.70 / 6.30'], ['Iced Spanish Latte', '7.80 / 8.60'], ['Cold Brew', '7.90'], ['Espresso Tonic', '8.40 / 9.20'], ['Bumble Coffee', '8.40 / 9.20'], ['Iced Strawberry Matcha', '8.50 / 9.30']] },
+      tea: { icon: 'M5 19c0-8 5-14 14-14 0 9-6 14-14 14z M5 19l8-8', items: [
+        ['Matcha Tea', '6.90 / 7.50 / 8.10'], ['Chai Tea Latte', '6.90 / 7.50 / 8.10'], ['Moroccan Tea', '5.90'], ['Lemon Honey', '5.90'], ['Tea Pot', '9.50 / 13.50'], ['Sahlep', '7.10 / 7.70 / 8.30']] },
+      sweet: { icon: 'M3 17l18-6v6z M3 17v3h18v-3 M8 15.3V13 M12 14V11.5', items: [
+        ['Tiramisu', '10.00'], ['San Sebastian', '10.00'], ['Honey Cake', '7.90'], ['Pistachio Croissant', '6.50'], ['Almond Croissant', '5.90'], ['Pastel De Nata', '4.50']] }
+    };
+    var cat = this.state.cat;
+    var cats = ['hot', 'espresso', 'signature', 'cold', 'tea', 'sweet'].map(function (k) {
+      var on = k === cat;
+      return { label: t[k], icon: MENU[k].icon, pressed: on ? 'true' : 'false', ring: on ? accent : '#3A3733', labelColor: on ? '#F4EFE7' : '#9E968B',
+        pick: function () { self.setState({ cat: k }); } };
+    });
+    var items = MENU[cat].items.map(function (m) { return { name: m[0], price: m[1] + ' ₼' }; });
+    var winter = [
+      { name: 'Gingerbread Latte', price: '7.50 / 8.50 ₼' }, { name: 'Peppermint Mocha', price: '7.50 / 8.50 ₼' },
+      { name: 'Tiramisu Latte', price: '7.50 / 8.50 ₼' }, { name: 'Pistachio Matcha Latte', price: '7.90 / 8.90 ₼' }
+    ];
+    var slotDefs = [[7, 12, '07–12', t.s1n, t.s1t], [12, 18, '12–18', t.s2n, t.s2t], [18, 24, '18–00', t.s3n, t.s3t]];
+    var slots = slotDefs.map(function (s) {
+      var now = bt.h >= s[0] && bt.h < s[1];
+      return { time: s[2], name: s[3], text: s[4], now: now, bg: now ? '#1A1816' : '#0B0B0B', border: now ? accent : '#24221F' };
+    });
+    var perks = [{ big: '−10%', small: t.p1 }, { big: '♥', small: t.p2 }, { big: 'Wi‑Fi', small: t.p3 }];
+    function pt(hours, r) {
+      var a = hours / 24 * Math.PI * 2 - Math.PI / 2;
+      return [150 + r * Math.cos(a), 150 + r * Math.sin(a)];
+    }
+    var s7 = pt(7, 120);
+    var arcD = 'M ' + s7[0].toFixed(2) + ' ' + s7[1].toFixed(2) + ' A 120 120 0 1 1 150 30';
+    var ticks = '';
+    for (var i = 0; i < 24; i++) {
+      var a1 = pt(i, 98), a2 = pt(i, i % 6 === 0 ? 86 : 92);
+      ticks += 'M ' + a1[0].toFixed(1) + ' ' + a1[1].toFixed(1) + ' L ' + a2[0].toFixed(1) + ' ' + a2[1].toFixed(1) + ' ';
+    }
+    var nd = pt(bt.h + bt.m / 60, 120);
+    var clock = (bt.h < 10 ? '0' : '') + bt.h + ':' + (bt.m < 10 ? '0' : '') + bt.m;
+    return {
+      accent: accent, menuUrl: menuUrl, t: t, langs: langs, cats: cats, items: items, winter: winter, slots: slots, perks: perks,
+      dotColor: isOpen ? '#4CC38A' : '#8A837B', arcD: arcD, ticksD: ticks,
+      needleX: nd[0].toFixed(2), needleY: nd[1].toFixed(2), clock: clock
+    };
+  }
+}
+
+comp=new Component(PROPS);
+render();
+comp.componentDidMount&&comp.componentDidMount();
+})();
+</script>
+</body>
+</html>
